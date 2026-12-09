@@ -487,6 +487,14 @@
                 padding: 0;
                 min-width: auto;
                 width: 100%;
+                /* 컬러바 위 남은 높이를 달력이 다 차지 */
+                flex: 1;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+            }
+            .calendar > * {
+                flex: none;
             }
             .calendar-header button,
             .toolbar-btn,
@@ -506,7 +514,13 @@
                 border-bottom: 2px solid black;
                 padding-bottom: 4px;
             }
-            /* 6주짜리 달도 한 장에 들어가는 칸 높이 (약 22mm) */
+            /* 남은 높이를 늘 6줄로 나눔 — 5주짜리 달은 맨 아래 한 줄이 빔 */
+            .calendar > .calendar-days {
+                flex: 1;
+                min-height: 0;
+                grid-template-rows: repeat(6, minmax(0, 1fr));
+                grid-auto-rows: 0;
+            }
             .calendar-days {
                 --day-pad: 1mm;
                 --num-h: 4.6mm;
