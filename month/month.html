@@ -113,12 +113,20 @@
             gap: 4px;
             margin-bottom: 8px;
         }
-        .calendar-weekdays span {
+        .calendar-weekdays > span {
             font-size: 0.85rem;
             font-weight: var(--c-font-weight);
             color: var(--c-muted);
             padding: 6px 0;
         }
+        /* 한글 옆 영문 전체 이름 (월 · 요일) */
+        .en {
+            font-weight: 500;
+            opacity: .6;
+            margin-left: .35em;
+        }
+        .calendar-weekdays .en { font-size: .85em; }
+        .month-year .en { font-size: .75em; }
         /* 날짜 칸 크기 — 모든 칸이 같은 높이. 칸 하나에 일정 --ev-lines 줄,
            넘치면 2단 (JS EV_LINES 와 같은 값). 인쇄에서는 mm 로 다시 정함 */
         .calendar-days {
@@ -508,7 +516,7 @@
                 color: black;
                 font-size: 1.5rem;
             }
-            .calendar-weekdays span {
+            .calendar-weekdays > span {
                 color: black !important;
                 opacity: 1;
                 border-bottom: 2px solid black;
@@ -639,7 +647,7 @@
                 <button class="toolbar-btn" id="btn-print">&#128438; 인쇄</button>
             </div>
             <div class="calendar-weekdays">
-                <span class="sunday">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="saturday">토</span>
+                <span class="sunday">일<span class="en">Sunday</span></span><span>월<span class="en">Monday</span></span><span>화<span class="en">Tuesday</span></span><span>수<span class="en">Wednesday</span></span><span>목<span class="en">Thursday</span></span><span>금<span class="en">Friday</span></span><span class="saturday">토<span class="en">Saturday</span></span>
             </div>
             <div class="calendar-days" id="calendar-days"></div>
         </div>
@@ -740,6 +748,8 @@
         const weeklyIntervalWrap = document.getElementById('weekly-interval');
         const weeklyIntervalInput = document.getElementById('weekly-interval-input');
 
+        const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June',
+                          'July', 'August', 'September', 'October', 'November', 'December'];
         const EV_LINES = 4;   // 칸 하나의 일정 줄 수 — CSS --ev-lines 와 같게
         let currentDate = new Date();
         let selectedDate = null;
@@ -792,7 +802,7 @@
             const year = date.getFullYear();
             const month = date.getMonth();
 
-            monthYearEl.textContent = `${year}년 ${month + 1}월`;
+            monthYearEl.innerHTML = `${year}년 ${month + 1}월<span class="en">${MONTH_EN[month]}</span>`;
 
             const firstDay = new Date(year, month, 1).getDay();
             const lastDate = new Date(year, month + 1, 0).getDate();
