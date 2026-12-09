@@ -131,15 +131,17 @@
             display: grid;
             grid-template-columns: repeat(7, minmax(0, 1fr));
             grid-auto-rows: var(--day-h);
-            gap: 4px;
+            gap: 0;
         }
+        /* 칸끼리 테두리를 나눠 쓴다 — 위 · 왼쪽으로 1px 겹쳐 이웃 선 위에 올라감.
+           높이 · 너비는 stretch 로 1px 씩 커져 겹친 만큼 채움 */
         .calendar-days .day {
-            height: var(--day-h);
+            margin: -1px 0 0 -1px;
             box-sizing: border-box;
             overflow: hidden;
             min-width: 0;
             padding: var(--day-pad) 8px;
-            border-radius: var(--c-radius-sm);
+            border-radius: 0;
             font-size: 0.95rem;
             text-align: left;
             transition: background 0.2s, box-shadow 0.2s;
@@ -525,16 +527,6 @@
             }
             .calendar-days .day .day-number {
                 color: black !important;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-            .calendar-days .day .day-number::after {
-                content: '';
-                display: inline-block;
-                width: 10px;
-                height: 10px;
-                border: 1px solid #999;
             }
             .calendar-days .day.today {
                 background: none;
@@ -564,15 +556,6 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-            }
-            .calendar-days .day .day-content .event::after {
-                content: '';
-                display: inline-block;
-                width: 8px;
-                height: 8px;
-                min-width: 8px;
-                border: 1px solid #999;
-                margin-left: 4px;
             }
 
             /* Nozzle cleaning pattern - print only */
