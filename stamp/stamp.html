@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도장 모델 생성기 — Stamp 3D Studio</title>
+    <link rel="icon" type="image/svg+xml" href="favicon-stamp.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/ds.css">
+    <style>
+        .hero{margin-bottom:var(--s6);}
+        .hero h1{font-size:40px;line-height:1.1;margin:0;}
+        .hero p{color:var(--muted);font-size:17px;margin-top:var(--s3);line-height:1.6;}
+        .actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5);}
+        .note{color:var(--muted);font-size:13px;margin-top:var(--s3);}
+        .shots{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin:var(--s6) 0;}
+        .shots figure{margin:0;}
+        .shots img{width:100%;display:block;border:1px solid var(--hairline);border-radius:var(--r-md);}
+        .shots figcaption{color:var(--muted);font-size:13px;margin-top:var(--s2);text-align:center;}
+        section{margin-top:var(--s6);}
+        section h2{font-size:20px;margin:0 0 var(--s3);}
+        ul.feat,ol.steps{margin:0;padding-left:20px;line-height:1.8;}
+        code{font-family:var(--mono);font-size:13px;background:var(--surface-soft);
+            padding:2px 6px;border-radius:var(--r-sm);color:var(--ink);}
+        table{width:100%;border-collapse:collapse;font-size:14px;}
+        th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hairline);vertical-align:top;}
+        th{color:var(--ink);font-weight:600;}
+        @media(max-width:640px){.shots{grid-template-columns:1fr;}.hero h1{font-size:30px;}}
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <span class="eyebrow">Stamp 3D Studio</span>
+            <h1>🔏 도장 모델 생성기</h1>
+            <p>도장 이미지 한 장 → 3D 프린팅용 도장 모델(STL).<br>
+               값을 바꾸면 미리보기가 바로 바뀌는 Windows 데스크톱 프로그램.</p>
+            <div class="actions">
+                <a class="btn btn-primary" href="https://github.com/gunug/stamp3d-studio/releases/latest">⬇ Windows 실행 파일 다운로드</a>
+                <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://github.com/gunug/stamp3d-studio">GitHub 저장소 (Python 소스)</a>
+            </div>
+            <p class="note">최신 릴리스 페이지에서 <code>Stamp3DStudio-win64-vX.X.X.zip</code> 받아 압축 풀고 <code>Stamp3DStudio.exe</code> 실행. Python 불필요. MIT 라이선스.</p>
+        </header>
+
+        <div class="shots">
+            <figure>
+                <img src="https://raw.githubusercontent.com/gunug/stamp3d-studio/main/docs/screenshot.png" alt="양각 도장 미리보기" loading="lazy">
+                <figcaption>양각 도장, 경사벽</figcaption>
+            </figure>
+            <figure>
+                <img src="https://raw.githubusercontent.com/gunug/stamp3d-studio/main/docs/screenshot_engrave.png" alt="음각 몰드 미리보기" loading="lazy">
+                <figcaption>음각 몰드, 경사벽</figcaption>
+            </figure>
+        </div>
+
+        <section>
+            <h2>주요 기능</h2>
+            <ul class="feat">
+                <li>양각(도안 돌출) / 음각(도안 파임), 도장(좌우 반전) / 몰드 선택</li>
+                <li>솔리드별 윤곽 오프셋 — 찍히는 면·바닥면 따로, 경사벽으로 잘 빠지게</li>
+                <li>바닥판 두께·여백·모양(사각형 / 외곽선 따라), 가로·세로 mm 지정</li>
+                <li>실시간 2D·3D 미리보기 — 약식 즉시 표시 후 정밀본 교체</li>
+                <li>STL + SVG(mm 단위 최종 윤곽) 저장, 명령줄 사용 가능</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>사용 순서</h2>
+            <ol class="steps">
+                <li><code>이미지 열기</code> 또는 창에 끌어다 놓기 (흰 바탕 + 검은 도장 권장)</li>
+                <li>임계값·방식·두께·오프셋·크기 조절</li>
+                <li>STL 저장 → 슬라이서에서 출력</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>실행 방법</h2>
+            <table>
+                <tr><th>방법</th><th>설명</th></tr>
+                <tr><td><code>Stamp3DStudio.exe</code></td><td><a href="https://github.com/gunug/stamp3d-studio/releases/latest">Releases</a>에서 zip 받아 실행. Python 불필요</td></tr>
+                <tr><td><code>run.bat</code></td><td>소스 받아 더블클릭. 첫 실행 때 <code>.venv</code> 생성·패키지 설치. Python 3.10 이상 필요</td></tr>
+                <tr><td><code>build_exe.bat</code></td><td>exe 직접 빌드 → <code>dist\Stamp3DStudio\</code></td></tr>
+            </table>
+        </section>
+
+        <p class="note" style="margin-top:var(--s7)"><a href="../index.html">← 유틸리티 모음</a></p>
+    </main>
+</body>
+</html>
